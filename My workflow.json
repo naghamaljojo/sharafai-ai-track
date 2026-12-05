@@ -1,0 +1,148 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -240,
+        144
+      ],
+      "id": "293f4c25-394f-4b90-b461-de6151ff682e",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "chatId": "909560223",
+        "text": "={{ $json.content.parts[0].text }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        80,
+        -48
+      ],
+      "id": "b858858e-e428-4f4f-a42e-122a80f354b5",
+      "name": "Send a text message",
+      "webhookId": "7d50bc51-23c3-4d5b-b64f-c3493b6fcae3",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q2ejSFX6wySU2zye",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -464,
+        -64
+      ],
+      "id": "d1a68fae-ccc9-46e3-8830-442302291c3e",
+      "name": "Telegram Trigger",
+      "webhookId": "33e89d52-fa43-4b60-9f73-8de9bafa9547",
+      "credentials": {
+        "telegramApi": {
+          "id": "Q2ejSFX6wySU2zye",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-4-neon",
+          "mode": "list",
+          "cachedResultName": "Gemini 4 Neon"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.message.text }}"
+            }
+          ]
+        },
+        "builtInTools": {
+          "googleSearch": true
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.2,
+      "position": [
+        -256,
+        -64
+      ],
+      "id": "bd8ac3aa-41dd-4f7b-bd1f-ff164fb2326f",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e48987de-653d-40f8-a30a-b84899b040b7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b3b3884f225bbd6c1bde714fa4aa3e5a0289be4d14a46e2d170280db0560b2a1"
+  },
+  "nodeGroups": [],
+  "id": "bO8Hbj6FZ2otxXQ3",
+  "tags": []
+}
